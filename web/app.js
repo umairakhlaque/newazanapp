@@ -251,9 +251,13 @@ function setupControls() {
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && wakeLock) requestWakeLock(); });
 
   const params = new URLSearchParams(location.search);
-  if (params.get("demo") === "1") {
+  const demoParam = params.get("demo");
+  if (demoParam) {
     const controls = document.getElementById("demo-controls");
     controls.hidden = false;
+    const directDemo = demoParam.toLowerCase();
+    const allowedDemos = { main: "main", adhan: "adhan", iqamah: "iqamah", dua: "dua", quran: "QURAN", hadith: "HADITH", scholar: "SCHOLAR" };
+    if (allowedDemos[directDemo]) demoState = allowedDemos[directDemo];
     controls.addEventListener("click", (event) => {
       const value = event.target.dataset.demo;
       if (!value) return;

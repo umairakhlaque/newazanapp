@@ -64,3 +64,18 @@ test("suppresses content for fifteen minutes after Iqamah", () => {
   assert.equal(evaluate(at("13", "35", 10), payload).type, "main");
   assert.equal(evaluate(at("13", "45", 10), payload).type, "content");
 });
+
+test("shows the post-Salah duas after the configured prayer delay", () => {
+  const fajr = evaluate(at("05", "40", 0), payload);
+  assert.equal(fajr.type, "dua");
+  assert.equal(fajr.prayer, "FAJR");
+
+  const dhuhr = evaluate(at("13", "37", 0), payload);
+  assert.equal(dhuhr.type, "dua");
+  assert.equal(dhuhr.prayer, "DHUHR");
+});
+
+test("keeps the dua screen visible for four minutes only", () => {
+  assert.equal(evaluate(at("13", "40", 59), payload).type, "dua");
+  assert.notEqual(evaluate(at("13", "41", 0), payload).type, "dua");
+});

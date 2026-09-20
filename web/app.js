@@ -143,6 +143,11 @@ function renderState(state) {
     showScreen("iqamah");
     return;
   }
+  if (state.type === "dua") {
+    document.getElementById("dua-prayer").textContent = `${state.prayer} · 4 MINUTES`;
+    showScreen("dua");
+    return;
+  }
   if (state.type === "content") {
     const item = state.item;
     document.getElementById("content-title").textContent = contentHeading(item);
@@ -163,6 +168,7 @@ function currentState(parts) {
     if (demoState === "main") return { type: "main", rows: engine.evaluate(parts, payload).rows || engine.evaluate({ ...parts, hour: "12", minute: "01", second: "00" }, payload).rows };
     if (demoState === "adhan") return { type: "adhan", prayer: "MAGHRIB", time: payload.prayer_days.find((day) => day.date === parts.date)?.maghrib?.adhan || "19:31" };
     if (demoState === "iqamah") return { type: "iqamah", prayer: "MAGHRIB", secondsRemaining: 98 };
+    if (demoState === "dua") return { type: "dua", prayer: "MAGHRIB" };
     const item = payload.content.find((entry) => entry.type === demoState);
     if (item) return { type: "content", item };
   }

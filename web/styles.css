@@ -124,6 +124,23 @@ button, a { font: inherit; }
 .content-detail[hidden] { display: none; }
 .reference { color: var(--gold-soft); border: 1px solid var(--gold); border-radius: 999px; padding: .55vh 2vw; font-size: clamp(12px,1.1vw,21px); }
 
+/* Four-minute post-Salah dua screen, optimised for a 43-inch 1080p TV. */
+.dua-screen { flex-direction: column; justify-content: flex-start; padding: .3vh 1vw 1vh; gap: .55vh; text-align: center; }
+.dua-heading { width: 100%; display: flex; align-items: center; justify-content: center; gap: 1.4vw; color: var(--gold); font-size: clamp(17px,1.65vw,32px); font-weight: 900; letter-spacing: .08em; }
+.dua-heading strong { padding: .35vh 1vw; border-radius: 999px; color: var(--navy-deep); background: var(--gold); font-size: .58em; letter-spacing: .08em; white-space: nowrap; }
+.dua-opening { width: 100%; padding: .45vh 1.2vw; border: 1px solid rgba(216,172,74,.55); border-radius: .7vw; background: rgba(2,15,25,.32); font-family: "Noto Naskh Arabic","Amiri",serif; font-size: clamp(18px,1.32vw,27px); line-height: 1.38; }
+.dua-opening p { margin: .05vh 0; }
+.dua-count { color: var(--gold); font-size: .72em; }
+.dua-grid { width: 100%; flex: 1; min-height: 0; display: grid; grid-template-columns: 1.08fr .92fr 1.08fr; direction: ltr; gap: .65vw; }
+.dua-grid article { direction: rtl; overflow: hidden; padding: .4vh .75vw; border: 1px solid rgba(255,255,255,.15); border-radius: .7vw; background: rgba(2,15,25,.25); font-family: "Noto Naskh Arabic","Amiri",serif; font-size: clamp(17px,1.16vw,24px); line-height: 1.39; }
+.dua-grid h3 { margin: 0 0 .15vh; color: var(--gold-soft); font-size: 1.05em; }
+.dua-grid p { margin: .2vh 0 .45vh; }
+.tasbih-line { color: #8affcb; font-size: 1.05em; }
+.dua-special { width: 100%; display: grid; grid-template-columns: auto 1fr .42fr; align-items: center; gap: .8vw; padding: .35vh .8vw; border-radius: .6vw; color: var(--ivory); background: rgba(18,185,122,.16); font-family: "Noto Naskh Arabic","Amiri",serif; font-size: clamp(16px,1.04vw,22px); line-height: 1.3; }
+.dua-special p { margin: 0; }
+.special-label { direction: rtl; color: #8affcb; font-weight: 850; white-space: nowrap; }
+.parking-notice { width: 100%; padding: .5vh 1vw; border: 2px solid #ffb24b; border-radius: .55vw; color: #fff4df; background: #8b2c20; font-size: clamp(15px,1.18vw,24px); line-height: 1.22; font-weight: 900; letter-spacing: .015em; }
+
 .display-footer { position: absolute; z-index: 3; bottom: 1.1vh; left: 3.2vw; right: 3.2vw; display: flex; justify-content: space-between; color: rgba(170,192,203,.66); font-size: clamp(7px,.65vw,12px); letter-spacing: .08em; text-transform: uppercase; }
 .connection-status { position: absolute; z-index: 7; top: 2.1vh; right: 2vw; padding: .45vh .7vw; border-radius: 999px; color: var(--muted); background: rgba(2,15,25,.72); border: 1px solid rgba(170,192,203,.25); font-size: clamp(6px,.55vw,10px); letter-spacing: .1em; opacity: .72; }
 .connection-status[data-state="online"] { color: #8affcb; border-color: rgba(18,185,122,.4); }

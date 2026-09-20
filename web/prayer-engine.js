@@ -8,6 +8,8 @@
   const ADHAN_SCREEN_SECONDS = 60;
   const IQAMAH_COUNTDOWN_SECONDS = 120;
   const QUIET_AFTER_IQAMAH_SECONDS = 15 * 60;
+  const DUA_SCREEN_SECONDS = 4 * 60;
+  const DUA_DELAY_SECONDS = { fajr: 10 * 60, dhuhr: 7 * 60, asr: 7 * 60, maghrib: 10 * 60, isha: 12 * 60 };
 
   function localStamp(date, time = "00:00", seconds = 0) {
     const [year, month, day] = date.split("-").map(Number);
@@ -75,6 +77,12 @@
         secondsRemaining: Math.max(0, Math.ceil((countdown.iqamah - current) / 1000)),
       };
     }
+
+    const dua = all.find((item) => {
+      const starts = item.iqamah + DUA_DELAY_SECONDS[item.name] * 1000;
+      return current >= starts && current < starts + DUA_SCREEN_SECONDS * 1000;
+    });
+    if (dua) return { type: "dua", prayer: dua.label };
 
     const quiet = all.some((item) => current >= item.iqamah - IQAMAH_COUNTDOWN_SECONDS * 1000 && current < item.iqamah + QUIET_AFTER_IQAMAH_SECONDS * 1000);
     const minute = Number(parts.minute);

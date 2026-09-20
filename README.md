@@ -15,6 +15,7 @@ The current admin sign-in is intentionally temporary client-side protection for 
 - Separate Adhan and Iqamah columns.
 - One-minute full-screen Adhan notification at the exact Adhan time.
 - Full-screen two-minute Iqamah countdown with a pulsing mobile-silencing reminder.
+- Four-minute post-Salah Sunnah dua screen, beginning 10 minutes after Fajr, 7 after Dhuhr and Asr, 10 after Maghrib, and 12 after Isha, with an SIEA parking reminder.
 - Rolls both Adhan and Iqamah to tomorrow immediately when today's Iqamah begins.
 - Shows a Qur'anic ayah, Hadith, or approved scholar statement for 30 seconds every five minutes.
 - Suppresses educational content from two minutes before Iqamah until fifteen minutes afterwards.

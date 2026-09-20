@@ -1,4 +1,4 @@
-const CACHE_NAME = "siea-prayer-display-v8";
+const CACHE_NAME = "siea-prayer-display-v9";
 const APP_SHELL = [
   "./",
   "./index.html",

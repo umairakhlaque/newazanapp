@@ -275,7 +275,7 @@ async function initialise() {
   setInterval(tick, 1000);
   await loadPayload();
   setInterval(loadPayload, 6 * 60 * 60 * 1000);
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=9").catch(() => {});
   revealTools();
 }
 

@@ -144,7 +144,6 @@ function renderState(state) {
     return;
   }
   if (state.type === "dua") {
-    document.getElementById("dua-prayer").textContent = `${state.prayer} · 4 MINUTES`;
     showScreen("dua");
     return;
   }
